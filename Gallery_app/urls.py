@@ -18,10 +18,14 @@ Including another URLconf
 from Gallery_app.settings import DEBUG
 from django.contrib import admin
 from django.urls import include, path
+from django.shortcuts import redirect
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', lambda request: redirect('images:gallery') if request.user.is_authenticated else redirect('users:login')),
     path('', include('main.urls', namespace='main')),
+    path('users/', include('users.urls', namespace='users')),
+    path('images/', include('images.urls', namespace='images')),
 ]
 
 if DEBUG:
